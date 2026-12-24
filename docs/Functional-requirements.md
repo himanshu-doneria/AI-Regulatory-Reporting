@@ -1,12 +1,19 @@
 # Functional Requirements Document (FRD)
 AI-Powered Regulatory Reporting Platform
-Attribute	Details
-Document	Functional Requirements Document
-Version	1.0
-Status	Draft – For Review
-Parent document	BRD v1.0
-Domain	Banking / Regulatory Reporting
-Focus	Credit Risk / Data Quality
+
+Attribute   	--Details
+
+Document	  --Functional Requirements Document
+
+Version	  --1.0
+
+Status	  --Draft – For Review
+
+Parent document	  --BRD v1.0
+
+Domain	  --Banking / Regulatory Reporting
+
+Focus	  --Credit Risk / Data Quality
 
 Detailed functional requirements
 
@@ -29,6 +36,7 @@ The ingestion module should:
 - Record the ingestion timestamp.
 - Identify duplicate records.
 - Pass eligible records to the validation module.
+
 Module 2 – Data quality validation
 Objective: Identify missing, inaccurate and inconsistent information before regulatory reporting.
 ID	Functional requirement	Expected behaviour
@@ -37,6 +45,7 @@ FR-007	Exposure validation	Identify null or invalid exposure values based on app
 FR-008	Currency validation	Validate currency against approved reference data.
 FR-009	Data format validation	Identify incorrect field formats.
 FR-010	Validation exception generation	Generate an exception for each failed validation.
+
 Example
 
 Input:
@@ -52,6 +61,7 @@ C002	Fail	Exposure missing
 Record 3	Fail	Customer ID missing
 C004	Fail	Unsupported currency
 Notice that we are not simply identifying bad records. We are also recording why they failed. This is important for auditability and downstream exception management.
+
 Module 3 – Business rule engine
 Objective: Execute approved business validation rules.
 ID	Functional requirement	Expected behaviour
@@ -70,7 +80,9 @@ A rule should also record:
 - Rule version.
 - Effective date.
 - Validation result.
+
 This is especially important when regulatory or internal business rules change.
+
 Module 4 – Reconciliation engine
 Objective: Identify differences between source-system data and regulatory reporting data.
 ID	Functional requirement	Expected behaviour
@@ -89,6 +101,7 @@ Reconciliation exception
 Illustrative example: the system detects a difference of 20,000. Whether this is an exception requiring investigation depends on the approved reconciliation tolerance.
 
 The system should not automatically change the reporting exposure. It should generate an exception and provide the supporting comparison.
+
 Module 5 – Anomaly detection and AI-assisted investigation
 Objective: Identify unusual reporting movements and help analysts investigate the underlying causes.
 ID	Functional requirement	Expected behaviour
@@ -114,6 +127,7 @@ It can then present possible explanations to the analyst.
 However, an anomaly is not automatically an error. The increase could be caused by genuine business growth, portfolio movements or an upstream data issue.
 
 AI suggestions must therefore be treated as investigative assistance, not confirmed root causes.
+
 Module 6 – Exception management and audit
 Objective: Provide a controlled mechanism for reviewing and resolving reporting exceptions.
 ID	Functional requirement	Expected behaviour
