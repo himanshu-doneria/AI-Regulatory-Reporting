@@ -1,23 +1,23 @@
 # Functional Requirements Document (FRD)
-AI-Powered Regulatory Reporting Platform
+**AI-Powered Regulatory Reporting Platform**
 
-Attribute   	--Details
+**Attribute**   	--Details
 
-Document	  --Functional Requirements Document
+**Document	**  --Functional Requirements Document
 
-Version	  --1.0
+**Version	**  --1.0
 
-Status	  --Draft – For Review
+**Status**	  --Draft – For Review
 
-Parent document	  --BRD v1.0
+**Parent document**	  --BRD v1.0
 
-Domain	  --Banking / Regulatory Reporting
+**Domain**	  --Banking / Regulatory Reporting
 
-Focus	  --Credit Risk / Data Quality
+**Focus**	  --Credit Risk / Data Quality
 
-Detailed functional requirements
+**Detailed functional requirements**
 
-Module 1 – Data ingestion
+**Module 1** – Data ingestion
 Objective: Receive data from multiple upstream banking systems and make it available for validation.
 ID	Functional requirement	Expected behaviour
 FR-001	Source data ingestion	System shall receive data from configured upstream systems.
@@ -37,7 +37,7 @@ The ingestion module should:
 - Identify duplicate records.
 - Pass eligible records to the validation module.
 
-Module 2 – Data quality validation
+**Module 2** – Data quality validation
 Objective: Identify missing, inaccurate and inconsistent information before regulatory reporting.
 ID	Functional requirement	Expected behaviour
 FR-006	Mandatory field validation	Identify records with missing customer IDs.
@@ -62,7 +62,7 @@ Record 3	Fail	Customer ID missing
 C004	Fail	Unsupported currency
 Notice that we are not simply identifying bad records. We are also recording why they failed. This is important for auditability and downstream exception management.
 
-Module 3 – Business rule engine
+**Module 3** – Business rule engine
 Objective: Execute approved business validation rules.
 ID	Functional requirement	Expected behaviour
 FR-011	Rule configuration	Support configurable business rules.
@@ -83,7 +83,7 @@ A rule should also record:
 
 This is especially important when regulatory or internal business rules change.
 
-Module 4 – Reconciliation engine
+**Module 4** – Reconciliation engine
 Objective: Identify differences between source-system data and regulatory reporting data.
 ID	Functional requirement	Expected behaviour
 FR-016	Record matching	Match source and reporting records using approved business keys.
@@ -102,7 +102,7 @@ Illustrative example: the system detects a difference of 20,000. Whether this is
 
 The system should not automatically change the reporting exposure. It should generate an exception and provide the supporting comparison.
 
-Module 5 – Anomaly detection and AI-assisted investigation
+**Module 5** – Anomaly detection and AI-assisted investigation
 Objective: Identify unusual reporting movements and help analysts investigate the underlying causes.
 ID	Functional requirement	Expected behaviour
 FR-021	Historical comparison	Compare current values against historical data.
@@ -128,7 +128,7 @@ However, an anomaly is not automatically an error. The increase could be caused 
 
 AI suggestions must therefore be treated as investigative assistance, not confirmed root causes.
 
-Module 6 – Exception management and audit
+**Module 6** – Exception management and audit
 Objective: Provide a controlled mechanism for reviewing and resolving reporting exceptions.
 ID	Functional requirement	Expected behaviour
 FR-027	Exception creation	Create an exception with a unique reference.
@@ -137,7 +137,7 @@ FR-029	Status management	Track exception lifecycle.
 FR-030	Investigation comments	Allow analysts to record findings.
 FR-031	Approval workflow	Support authorised review and approval.
 FR-032	Audit history	Maintain a record of user actions and decisions.
-Proposed exception lifecycle:
+**Proposed exception lifecycle:**
 New
 
 Assigned
@@ -151,7 +151,7 @@ Resolved / Closed
 
 The workflow should also support rejection of proposed corrections and reopening exceptions where appropriate.
 
-Non-functional requirements
+**Non-functional requirements**
 We'll assign unique identifiers to these as well.
 ID	Requirement	Description
 NFR-001	Security	Role-based access and encryption
@@ -163,7 +163,7 @@ NFR-006	Explainability	AI responses supported by evidence
 NFR-007	Availability	Availability aligned with business needs
 NFR-008	Governance	Version control for rules and AI models
 
-Requirements traceability
+**Requirements traceability**
 This is a particularly important BA deliverable.
 
 We need to show how each functional requirement maps back to its business requirement.
@@ -181,10 +181,10 @@ FR-033 is a dashboard capability that we will define in our next detailed specif
 
 This mapping creates traceability from the business need through functional design and eventually into testing.
 
-Acceptance criteria – making requirements testable
+**Acceptance criteria – making requirements testable**
 Let's take FR-006 as an example.
 
-Requirement: Identify records with missing customer IDs.
+**Requirement**: Identify records with missing customer IDs.
 Acceptance criteria – FR-006
 
 Scenario: Missing customer identifier
