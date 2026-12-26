@@ -1,0 +1,6 @@
+record_id,rule_id,error_description
+R003,DQ-003,Negative exposure amount
+R004,DQ-002,Missing exposure amount
+R006,DQ-004,Missing or unsupported currency
+R007,DQ-005,Missing risk category
+R008,DQ-001,Missing customer ID
